@@ -1,0 +1,39 @@
+<div class="min-h-screen bg-slate-50 text-slate-800 selection:bg-indigo-100 selection:text-indigo-900 print:bg-white">
+    <!-- Barra de navegación -->
+    <site-navbar-cv />
+  
+    <!-- Contenedor principal con mayor aire arriba (pt-10 sm:pt-14) y separación amplia (gap-8) -->
+    <main id="headerContent"
+      class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20 flex flex-col gap-8 print:py-0 print:px-0 print:max-w-full">
+  
+      <!-- Encabezado / Hero Card -->
+      <site-header-cv />
+  
+      <!-- Resumen Profesional a ancho completo -->
+      <site-perfil-cv />
+  
+      <!-- Cuadrícula principal con separación amplia (gap-8) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  
+        <!-- Columna Principal (7 de 12 columnas en escritorio) -->
+        <div class="lg:col-span-7 flex flex-col gap-8">
+          <site-experiencia-cv />
+          <site-education-cv />
+        </div>
+  
+        <!-- Columna Lateral (5 de 12 columnas en escritorio) -->
+        <div class="lg:col-span-5 flex flex-col gap-8">
+          <site-skills-developer-cv />
+          <site-habilidades-cv />
+          <site-complements-cv />
+        </div>
+  
+      </div>
+    </main>
+  
+    <!-- Pie de página -->
+    <div class="print:hidden">
+      <site-footer-cv />
+    </div>
+  </div>
+  

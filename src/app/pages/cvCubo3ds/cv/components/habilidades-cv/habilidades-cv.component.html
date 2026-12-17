@@ -1,0 +1,26 @@
+<section
+    class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7 print:shadow-none print:border-slate-300">
+    <!-- Título de sección -->
+    <div class="flex items-center gap-3 mb-5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-star text-sm"></i>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900 tracking-tight uppercase">
+            Competencias
+        </h2>
+    </div>
+
+    <!-- Lista limpia con checkmarks -->
+    <ul class="space-y-2.5">
+        @for (element of cvService.habilidadesData(); track element.id) {
+        <li
+            class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50/80 border border-slate-100 text-slate-700 text-sm font-medium">
+            <span
+                class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-xs">
+                <i class="fa-solid fa-check"></i>
+            </span>
+            <span>{{ element.habilidad }}</span>
+        </li>
+        }
+    </ul>
+</section>

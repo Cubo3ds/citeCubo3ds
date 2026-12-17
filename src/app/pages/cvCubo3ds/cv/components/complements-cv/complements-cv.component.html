@@ -1,0 +1,38 @@
+<section
+    class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7 print:shadow-none print:border-slate-300">
+    <!-- Título principal de la tarjeta -->
+    <div class="flex items-center gap-3 mb-5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-layer-group text-sm"></i>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900 tracking-tight uppercase">
+            Información Adicional
+        </h2>
+    </div>
+
+    <!-- Bloques (Idiomas e Intereses) -->
+    <div class="space-y-5">
+        @for (bloque of cvService.dataComplements(); track bloque.nameComplemento) {
+        <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                {{ bloque.nameComplemento }}
+            </h3>
+
+            <div class="flex flex-wrap gap-2">
+                @for (item of bloque.complemento; track item.name) {
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200/80">
+                    @if (bloque.nameComplemento.toLowerCase().includes('idioma') ||
+                    bloque.nameComplemento.toLowerCase().includes('lenguaje')) {
+                    <i class="fa-solid fa-language text-indigo-500 text-xs"></i>
+                    } @else {
+                    <i class="fa-solid fa-sparkles text-indigo-400 text-xs"></i>
+                    }
+                    <span>{{ item.name }}</span>
+                </span>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</section>
